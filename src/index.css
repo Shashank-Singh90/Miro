@@ -1,79 +1,90 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Work+Sans:wght@500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   
-  --color-primary: #2045E6;
-  --color-primary-container: #4262FF;
+  --color-primary: #4262FF;
+  --color-primary-container: #334ACC;
   --color-on-primary: #FFFFFF;
   
-  --color-background: #FCF8FF;
-  --color-on-background: #1A1A2B;
+  --color-background: #F4F4F6;
+  --color-on-background: #050505;
   
-  --color-surface: #FCF8FF;
-  --color-surface-container: #EFECFF;
-  --color-surface-container-low: #F5F2FF;
-  --color-surface-container-high: #E9E5FE;
-  --color-surface-container-highest: #E3E0F8;
+  --color-surface: #FFFFFF;
+  --color-surface-container: #F8F8FA;
+  --color-surface-container-low: #FBFBFC;
+  --color-surface-container-high: #ECEFF4;
+  --color-surface-container-highest: #E1E7F0;
   --color-surface-container-lowest: #FFFFFF;
   
-  --color-on-surface: #1A1A2B;
-  --color-on-surface-variant: #444656;
+  --color-on-surface: #111827;
+  --color-on-surface-variant: #5B6470;
   
-  --color-outline: #747687;
-  --color-outline-variant: #C4C5D8;
+  --color-outline: #7B8494;
+  --color-outline-variant: #D7DEE8;
   
-  --color-secondary: #5B588F;
-  --color-secondary-container: #C4C0FE;
+  --color-secondary: #1643D9;
+  --color-secondary-container: #E8EEFF;
   
-  --color-tertiary: #745C00;
-  --color-tertiary-container: #D0A600;
+  --color-tertiary: #0F9A75;
+  --color-tertiary-container: #DDF5EC;
   
-  --radius-xl: 0.5rem;
+  --radius-xl: 0.75rem;
   --radius-2xl: 1rem;
   --radius-full: 9999px;
 }
 
 @layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
   body {
     @apply bg-background text-on-background font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
   }
 }
 
-.canvas-dots {
-  background-image: radial-gradient(#C4C5D8 1px, transparent 1px);
-  background-size: 24px 24px;
+.board-dots {
+  background-color: #f4f4f6;
+  background-image: radial-gradient(rgba(123, 132, 148, 0.36) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .glass {
   @apply backdrop-blur-xl bg-surface-container-lowest/70 border border-outline-variant/15;
 }
 
-.glass-dark {
-  @apply backdrop-blur-xl bg-on-background/80 border border-white/10;
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
 }
 
-.clip-triangle {
-  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgba(123, 132, 148, 0.25);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
-.clip-diamond {
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.clip-hexagon {
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-}
-
-.clip-parallelogram {
-  clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
-}
-
-.clip-star {
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-}
-
-.clip-cylinder {
-  clip-path: inset(0 0 0 0 round 50% / 20%);
+::selection {
+  background: rgba(66, 98, 255, 0.18);
 }
