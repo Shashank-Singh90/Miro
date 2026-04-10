@@ -1,0 +1,101 @@
+{
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "emotional_tone": "Focused, Collaborative, Infinite, Organized",
+  "design_context": "Dashboard/Web App (Whiteboard)",
+  "colors": {
+    "background_canvas": "#F4F4F6",
+    "background_ui": "#FFFFFF",
+    "primary": "#4262FF",
+    "primary_hover": "#334ACC",
+    "text_main": "#050505",
+    "text_muted": "#595959",
+    "border_light": "rgba(0, 0, 0, 0.08)",
+    "canvas_objects": {
+      "sticky_yellow": "#FFF9B1",
+      "sticky_pink": "#FFD4DF",
+      "sticky_green": "#E2F7D8",
+      "sticky_blue": "#D9E8FE",
+      "sticky_orange": "#FFE4C4"
+    }
+  },
+  "typography": {
+    "font_heading": "Work Sans",
+    "font_body": "IBM Plex Sans",
+    "h1": "text-4xl tracking-tight font-semibold",
+    "h2": "text-2xl tracking-tight font-medium",
+    "h3": "text-xl font-medium",
+    "body": "text-sm leading-relaxed",
+    "small_label": "text-xs tracking-[0.05em] uppercase font-semibold text-muted"
+  },
+  "spacing_and_layout": {
+    "dashboard_grid": "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "ui_panels": "rounded-lg shadow-[0_8px_32px_rgba(0,0,0,0.08)] bg-white border border-black/5",
+    "canvas_controls": "absolute z-50 rounded-lg bg-white shadow-lg p-1 flex flex-col gap-1 border border-black/5",
+    "toolbar_left": "top-1/2 -translate-y-1/2 left-4",
+    "zoom_controls": "bottom-4 right-4 flex-row",
+    "top_bar": "absolute top-4 left-4 flex-row items-center gap-4 z-50 rounded-md bg-white shadow-sm px-4 py-2 border border-black/5"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#4262FF] hover:bg-[#334ACC] text-white rounded-md px-4 py-2 text-sm font-medium transition-colors",
+      "ghost": "hover:bg-gray-100 text-gray-700 rounded-md p-2 transition-colors",
+      "active_tool": "bg-[#4262FF]/10 text-[#4262FF] rounded-md p-2"
+    },
+    "canvas": {
+      "engine": "HTML DOM mapped to a transform matrix (e.g. react-zoom-pan-pinch) to easily render interactive shapes, textareas, and tables.",
+      "grid_pattern": "background-image: radial-gradient(#d1d1d1 1px, transparent 1px); background-size: 20px 20px;",
+      "selection_box": "border border-[#4262FF] bg-[#4262FF]/10 absolute pointer-events-none z-50"
+    },
+    "table_widget": {
+      "container": "bg-white border-2 border-transparent hover:border-gray-200 transition-colors shadow-sm rounded-sm overflow-hidden",
+      "cell": "border border-gray-200 p-2 min-w-[120px] focus:outline-none focus:ring-2 focus:ring-[#4262FF] focus:border-transparent text-sm"
+    }
+  },
+  "accessibility": {
+    "focus_states": "focus:outline-none focus:ring-2 focus:ring-[#4262FF] focus:ring-offset-2",
+    "data_testid_rules": "All interactive elements MUST have kebab-case data-testid attributes (e.g., data-testid='toolbar-select-tool')"
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-out",
+    "canvas_pan": "cursor-grab active:cursor-grabbing"
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "install_cmd": "yarn add @phosphor-icons/react",
+    "note": "Use these if no local SVG icons exist in the cloned repo."
+  },
+  "media": {
+    "thumbnails": [
+      {
+        "url": "https://images.unsplash.com/photo-1761888857629-aa3f306f6bee?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMHBhc3RlbCUyMHNoYXBlcyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc1ODI1MzU3fDA&ixlib=rb-4.1.0&q=85",
+        "category": "board_thumbnail",
+        "description": "Abstract soft pink waves"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1763615445633-c05153e7d1a7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMHBhc3RlbCUyMHNoYXBlcyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc1ODI1MzU3fDA&ixlib=rb-4.1.0&q=85",
+        "category": "board_thumbnail",
+        "description": "Colorful abstract sun"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1761888856976-c4bc8303f65f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMHBhc3RlbCUyMHNoYXBlcyUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc1ODI1MzU3fDA&ixlib=rb-4.1.0&q=85",
+        "category": "board_thumbnail",
+        "description": "Soft orange abstract shapes"
+      }
+    ],
+    "user_avatar": {
+      "url": "https://images.unsplash.com/photo-1740252117013-4fb21771e7ca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBhdmF0YXIlMjBtaW5pbWFsfGVufDB8fHx8MTc3NTgyNTM1N3ww&ixlib=rb-4.1.0&q=85",
+      "category": "avatar",
+      "description": "Cartoon character avatar placeholder"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. Dashboard MVP: Create a clean dashboard route (/) with a grid of recent boards using the provided thumbnail URLs. No auth needed; load boards from local storage.",
+    "2. Canvas MVP: Create the board route (/board/:id). Implement an infinite DOM-based canvas mapping coordinate transforms so that standard DOM elements (divs, textareas, inputs) can be used for drawing shapes.",
+    "3. Implement the classic Miro 'Floating Tools' pattern. Left-aligned absolute toolbar for shapes (Select, Rectangle, Circle, Sticky, Table).",
+    "4. Local Storage Engine: Ensure that all canvas elements (x, y, width, height, text, type) are synced to an array in LocalStorage on every change.",
+    "5. Use Shadcn components for popovers (like the color picker for a selected shape).",
+    "6. Avoid HTML5 <canvas> for tables. Miro's tables are highly interactive grids of inputs; pure DOM approach mapped to Zoom/Pan transformations works best.",
+    "7. Set the canvas background to the dot grid pattern provided in the components.canvas.grid_pattern specification."
+  ]
+}
