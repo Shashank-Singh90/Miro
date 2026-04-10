@@ -25,6 +25,7 @@ Build a full-stack diagramming web app like Miro (https://miro.com/app/dashboard
 - Text styling controls on selected objects: font size, bold, italic, underline, color fill choices, and opacity control where relevant.
 - Local icon uploads: upload from local machine, store in localStorage, re-use from the library, and place/rescale icons on the board.
 - Export actions: visible board can now be exported as PNG or JPEG.
+- Refinement pass: enlarged and separated resize hit areas for shapes/tables, switched connectors to Miro-style endpoint resize handles, and removed framed styling from uploaded icons so they render as clean board assets.
 - Data-testid coverage across interactive and critical user-facing elements for reliable automation.
 
 ## Prioritized Backlog
