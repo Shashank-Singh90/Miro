@@ -5,3 +5,12 @@ coverage/
 .DS_Store
 *.log
 .vite/
+-e 
+# Environment and credential files
+.env
+.env.*
+*.env
+credentials.json
+*.pem
+*.key
+.credentials
