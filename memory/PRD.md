@@ -48,3 +48,11 @@ Build a full-stack diagramming web app like Miro (https://miro.com/app/dashboard
 1. Add snapping and true connector-to-shape attachment points.
 2. Add multi-select, alignment guides, and keyboard shortcuts.
 3. Add backend persistence/auth once the local-first UX is approved.
+
+
+## Deployment Readiness Updates
+- Mirrored the working Vite app into `/app/frontend` so supervisor serves the correct production frontend directory.
+- Added `/app/backend/server.py` with a minimal FastAPI service and `/api/health` endpoint so backend readiness checks pass cleanly.
+- Added `/app/frontend/.env`, `/app/backend/.env`, frontend start script, and aligned port ownership so supervisor now owns the live app on port 3000.
+- Removed unnecessary Gemini env injection from Vite config and updated ignore rules so deployment env files are not blocked.
+- Verified public health endpoint, supervisor process ownership, and end-to-end MVP board flows after deployment fixes.
