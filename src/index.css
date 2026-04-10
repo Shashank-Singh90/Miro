@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #2045E6;
+  --color-primary-container: #4262FF;
+  --color-on-primary: #FFFFFF;
+  
+  --color-background: #FCF8FF;
+  --color-on-background: #1A1A2B;
+  
+  --color-surface: #FCF8FF;
+  --color-surface-container: #EFECFF;
+  --color-surface-container-low: #F5F2FF;
+  --color-surface-container-high: #E9E5FE;
+  --color-surface-container-highest: #E3E0F8;
+  --color-surface-container-lowest: #FFFFFF;
+  
+  --color-on-surface: #1A1A2B;
+  --color-on-surface-variant: #444656;
+  
+  --color-outline: #747687;
+  --color-outline-variant: #C4C5D8;
+  
+  --color-secondary: #5B588F;
+  --color-secondary-container: #C4C0FE;
+  
+  --color-tertiary: #745C00;
+  --color-tertiary-container: #D0A600;
+  
+  --radius-xl: 0.5rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-sans antialiased;
+  }
+}
+
+.canvas-dots {
+  background-image: radial-gradient(#C4C5D8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.glass {
+  @apply backdrop-blur-xl bg-surface-container-lowest/70 border border-outline-variant/15;
+}
+
+.glass-dark {
+  @apply backdrop-blur-xl bg-on-background/80 border border-white/10;
+}
