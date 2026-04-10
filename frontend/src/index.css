@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Work+Sans:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #4262FF;
+  --color-primary-container: #334ACC;
+  --color-on-primary: #FFFFFF;
+  
+  --color-background: #F4F4F6;
+  --color-on-background: #050505;
+  
+  --color-surface: #FFFFFF;
+  --color-surface-container: #F8F8FA;
+  --color-surface-container-low: #FBFBFC;
+  --color-surface-container-high: #ECEFF4;
+  --color-surface-container-highest: #E1E7F0;
+  --color-surface-container-lowest: #FFFFFF;
+  
+  --color-on-surface: #111827;
+  --color-on-surface-variant: #5B6470;
+  
+  --color-outline: #7B8494;
+  --color-outline-variant: #D7DEE8;
+  
+  --color-secondary: #1643D9;
+  --color-secondary-container: #E8EEFF;
+  
+  --color-tertiary: #0F9A75;
+  --color-tertiary-container: #DDF5EC;
+  
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-on-background font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+.board-dots {
+  background-color: #f4f4f6;
+  background-image: radial-gradient(rgba(123, 132, 148, 0.36) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.glass {
+  @apply backdrop-blur-xl bg-surface-container-lowest/70 border border-outline-variant/15;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgba(123, 132, 148, 0.25);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: rgba(66, 98, 255, 0.18);
+}
