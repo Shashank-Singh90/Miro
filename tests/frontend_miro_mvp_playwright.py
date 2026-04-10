@@ -49,7 +49,7 @@ async def run_miro_mvp_frontend_checks(page):
         await page.wait_for_timeout(200)
         await page.click('[data-testid="reset-view-button"]', force=True)
 
-        await page.click('[data-testid="board-back-dashboard-link"]', force=True)
+        await page.click('[data-testid="board-back-dashboard-button"]', force=True)
         await page.wait_for_selector('[data-testid="dashboard-title"]', timeout=10000)
 
         board_count_after = await page.locator('[data-testid^="board-card-open-"]').count()

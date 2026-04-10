@@ -20,6 +20,12 @@ export interface ElementBase {
   height: number;
   fill: string;
   stroke: string;
+  opacity: number;
+  textColor: string;
+  fontSize: number;
+  fontWeight: number;
+  fontStyle: 'normal' | 'italic';
+  textDecoration: 'none' | 'underline';
 }
 
 export interface StickyElement extends ElementBase {
@@ -52,6 +58,15 @@ export interface ConnectorElement extends ElementBase {
   type: 'connector';
   label: string;
   lineStyle: 'solid' | 'dashed';
+  pathStyle: 'straight' | 'elbow' | 'curve';
+}
+
+export interface ImageElement extends ElementBase {
+  type: 'image';
+  src: string;
+  name: string;
+  assetId?: string;
+  objectFit: 'contain' | 'cover';
 }
 
 export type BoardElement =
@@ -59,7 +74,8 @@ export type BoardElement =
   | TextElement
   | ShapeElement
   | TableElement
-  | ConnectorElement;
+  | ConnectorElement
+  | ImageElement;
 
 export interface BoardRecord {
   id: string;
@@ -82,4 +98,11 @@ export interface ShapeLibraryCategory {
   id: string;
   title: string;
   items: ShapeLibraryItem[];
+}
+
+export interface UploadedAsset {
+  id: string;
+  name: string;
+  dataUrl: string;
+  createdAt: string;
 }
