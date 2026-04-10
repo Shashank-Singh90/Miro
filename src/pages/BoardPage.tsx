@@ -62,7 +62,7 @@ const SCENE_HEIGHT = 2600;
 const FILL_OPTIONS = ['#FFF9B1', '#FFD4DF', '#E2F7D8', '#D9E8FE', '#FFFFFF', '#FAD1A1'];
 const FONT_SIZE_OPTIONS = [12, 14, 16, 18, 24, 32, 40, 48, 56, 64];
 
-type ResizeHandle = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w';
+type ResizeHandle = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'connector-start' | 'connector-end';
 
 const createId = () =>
   typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -116,6 +116,8 @@ const RESIZE_HANDLE_CLASS_MAP: Record<ResizeHandle, string> = {
   s: 'bottom-[-10px] left-1/2 -translate-x-1/2 cursor-ns-resize',
   sw: '-bottom-2.5 -left-2.5 cursor-nesw-resize',
   w: '-left-2.5 top-1/2 -translate-y-1/2 cursor-ew-resize',
+  'connector-start': '-left-3 -top-3 cursor-grab',
+  'connector-end': '-right-3 -bottom-3 cursor-grab',
 };
 
 const CONNECTOR_PATH_OPTIONS: Array<{ id: 'straight' | 'elbow' | 'curve'; label: string }> = [
@@ -261,6 +263,20 @@ export default function BoardPage() {
               let nextWidth = originWidth;
               let nextHeight = originHeight;
 
+              if (handle === 'connector-start') {
+                nextWidth = Math.max(minWidth, originWidth - deltaX);
+                nextHeight = Math.max(minHeight, originHeight - deltaY);
+                nextX = originX + (originWidth - nextWidth);
+                nextY = originY + (originHeight - nextHeight);
+                return { ...element, x: nextX, y: nextY, width: nextWidth, height: nextHeight };
+              }
+
+              if (handle === 'connector-end') {
+                nextWidth = Math.max(minWidth, originWidth + deltaX);
+                nextHeight = Math.max(minHeight, originHeight + deltaY);
+                return { ...element, width: nextWidth, height: nextHeight };
+              }
+
               if (handle.includes('e')) {
                 nextWidth = Math.max(minWidth, originWidth + deltaX);
               }
@@ -399,7 +415,7 @@ export default function BoardPage() {
 
     return {
       left: selectedElement.x * zoom + pan.x + (selectedElement.width * zoom) / 2,
-      top: Math.max(20, selectedElement.y * zoom + pan.y - 18),
+      top: Math.max(16, selectedElement.y * zoom + pan.y - 54),
     };
   }, [selectedElement, zoom, pan]);
 
@@ -807,19 +823,37 @@ export default function BoardPage() {
     return `M ${startX} ${startY} L ${endX} ${endY}`;
   };
 
-  const renderResizeHandles = (element: BoardElement) =>
-    (['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] as ResizeHandle[]).map((handle) => (
+  const renderResizeHandles = (element: BoardElement) => {
+    if (element.type === 'connector') {
+      return (
+        <>
+          {(['connector-start', 'connector-end'] as ResizeHandle[]).map((handle) => (
+            <button
+              className={cn('absolute z-20 h-7 w-7 rounded-full bg-transparent', RESIZE_HANDLE_CLASS_MAP[handle])}
+              data-testid={`resize-handle-${element.id}-${handle}`}
+              key={handle}
+              onPointerDown={(event) => handleResizePointerDown(event, element, handle)}
+              type="button"
+            >
+              <span className="absolute inset-[5px] rounded-full border-2 border-white bg-[#4262FF] shadow-[0_0_0_2px_rgba(66,98,255,0.22)]" />
+            </button>
+          ))}
+        </>
+      );
+    }
+
+    return (['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] as ResizeHandle[]).map((handle) => (
       <button
-        className={cn(
-          'absolute z-20 h-5 w-5 rounded-full border-2 border-[#4262FF] bg-white shadow-sm transition hover:scale-110',
-          RESIZE_HANDLE_CLASS_MAP[handle],
-        )}
+        className={cn('absolute z-20 h-7 w-7 rounded-full bg-transparent', RESIZE_HANDLE_CLASS_MAP[handle])}
         data-testid={`resize-handle-${element.id}-${handle}`}
         key={handle}
         onPointerDown={(event) => handleResizePointerDown(event, element, handle)}
         type="button"
-      />
+      >
+        <span className="absolute inset-[6px] rounded-full border-2 border-[#4262FF] bg-white shadow-[0_0_0_2px_rgba(66,98,255,0.15)]" />
+      </button>
     ));
+  };
 
   const renderElement = (element: BoardElement, isSelected: boolean) => {
     if (element.type === 'sticky') {
@@ -953,6 +987,8 @@ export default function BoardPage() {
               strokeLinecap="round"
               strokeWidth="3"
             />
+            <circle cx="10" cy="10" fill="#4262FF" opacity="0.18" r="6" />
+            <circle cx={Math.max(20, element.width - 14)} cy={Math.max(20, element.height - 10)} fill="#4262FF" opacity="0.18" r="6" />
           </svg>
           <input
             className="absolute left-1/2 top-1/2 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-white/95 px-2 py-1 text-center shadow-sm outline-none"
@@ -983,7 +1019,7 @@ export default function BoardPage() {
       return (
         <div
           className={cn(
-            'relative flex h-full w-full items-center justify-center overflow-hidden rounded-[24px] border border-black/8 bg-white/85 p-3 shadow-[0_16px_24px_rgba(15,23,42,0.08)]',
+            'relative flex h-full w-full items-center justify-center overflow-hidden rounded-[24px] p-0',
             isSelected && 'ring-2 ring-[#4262FF] ring-offset-2',
           )}
           style={{ opacity: element.opacity }}
